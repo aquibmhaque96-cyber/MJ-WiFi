@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c45">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MJ WiFi">
+<title>MJ Properties WiFi</title>
+<meta name="claude:search" content="A phone friendly list of MJ Properties WiFi connections. Search by house or flat, then copy or send one network and password on WhatsApp, or show its QR code.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#eef1ee;--card:#fff;--ink:#17261f;--sign:#0f5c45;--line:#cfd8d2;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101713;--card:#19231e;--ink:#e8efea;--sign:#1d7a5d;--line:#31423a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101713;--card:#19231e;--ink:#e8efea;--sign:#1d7a5d;--line:#31423a}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:16px}h1{font-size:1.5rem;margin:4px 0 12px}
+input{width:100%;padding:12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-bottom:14px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}
+h2{margin:0;padding:10px 14px;background:var(--sign);color:#fff;font-size:1rem}
+p{margin:10px 14px;overflow-wrap:anywhere}code{font-size:1.05rem}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 14px 14px}
+.row>*{padding:10px 4px;border-radius:8px;border:1px solid var(--sign);font:600 .9rem system-ui,sans-serif;text-align:center;text-decoration:none;color:var(--ink);background:transparent}
+.qr{width:232px;margin:0 auto 14px;padding:16px;background:#fff}.qr:empty{display:none}
+</style></head><body><main><h1>MJ Properties WiFi</h1>
+<input type="search" id="q" placeholder="Search house, flat or network" aria-label="Search"><div id="list"></div></main>
+<script>
+const D=[["House 103, Road 04, Block C", "Apt 8A", "Eight A", "BlockCmjnS26"], ["House 443, Road 06, Block D", "Apt 2A", "MoneyHeist", "*mJ11223344#"], ["House 443, Road 06, Block D", "Apt 2B", "PrisonBreak", "*mJ22556677#"], ["House 443, Road 06, Block D", "Apt 3A", "HomeFront", "*mJ33449966#"], ["House 443, Road 06, Block D", "Apt 3B", "HostMJ", "*mJ77881122#"], ["House 634, Road 05, Block G", "Level 03", "ObscuraL", "&&56lizObs34"], ["House 634, Road 05, Block G", "Level 04", "QuantumJ", "$$7658mjProp"], ["House 634, Road 05, Block G", "Level 06", "EnigmaJ", "++23enigmA65"], ["House 643, Road 05, Block G", "Duplex Lower Level", "dupLux", "mDup2026j"], ["House 653, Road 03, Block G", "Level 04", "mjNoor4", "&@g4598MJ!?"], ["House 653, Road 03, Block G", "Level 05", "mjNoor5", "&@g6719MJ!?"], ["House 653, Road 03, Block G", "Level 06", "mjNoor6", "&@g7632MJ!?"], ["House 653, Road 03, Block G", "Level 07", "mjNoor7", "&@g4379MJ!?"], ["House 282/283, Road 07, Block I", "Apt 7B", "AmaniDeco", "@haqueAman14042021#"], ["House 282/283, Road 07, Block I", "Apt 7A", "MitaK", "mitaK6547@@"], ["House 282/283, Road 07, Block I", "Ground Floor", "Swapnoneer", "&&aSN2022@@"], ["House 108, Road 03, Block J", "Rooftop", "BB", "@monBB6547#"], ["House 108, Road 03, Block J", "Ground Floor", "jaNnatGF", "56mjnS43"], ["House 108, Road 03, Block J", "Level 01", "jaNnat1", "65mjnS23"], ["House 108, Road 03, Block J", "2A", "jaNnat2a", "19mjnS63"], ["House 108, Road 03, Block J", "2B", "jaNnat2b", "70mjnS19"], ["House 108, Road 03, Block J", "Level 04", "jaNnat4", "98mjnS21"], ["House 108, Road 03, Block J", "5A", "jaNnat5a", "90mjnS23"], ["House 108, Road 03, Block J", "5B", "jaNnat5b", "45mjnS81"], ["House 108, Road 03, Block J", "Level 06", "jaNnat6", "53mjnS78"], ["House 108, Road 03, Block J", "8A", "jaNnat8a", "41mjnS36"], ["House 108, Road 03, Block J", "8B", "jaNnat8b", "25mjnS63"], ["House 09, Road 2D, Block J, Baridhara", "Apt 5A", "mjExcel", "&lifeSgood25"], ["WiFi 5A", "", "Ibdita", "rabiul87229"], ["Gulshan", "", "sheema", "13may1987"], ["K Block", "", "Neelima", "gsarwar@1908"], ["Uttara 1204", "", "mjHome", "m20Homj25@"], ["Uttara Sector 14", "", "fourteenB", "14Bsalim63"], ["Uttara 1201", "", "freeBird", "20jharnAm22@#"], ["Uttara 1205", "", "paradiseBird", "MnmPB2024@#"], ["Saadi F Block", "", "Rezwan", "Rezwan723"]];
+const $=id=>document.getElementById(id);
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const msg=d=>`MJ Properties WiFi\n${[d[0],d[1]].filter(Boolean).join(", ")}\n\nNetwork: ${d[2]}\nPassword: ${d[3]}`;
+const esc=v=>v.replace(/([\\;,:"])/g,"\\$1");
+async function copy(t,b){let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=el("textarea");a.value=t;document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}b.textContent=ok?"Copied":"Failed";setTimeout(()=>b.textContent="Copy",1500)}
+function render(){const words=$("q").value.toLowerCase().split(/\s+/);$("list").textContent="";
+D.filter(d=>words.every(w=>d.join(" ").toLowerCase().includes(w))).forEach(d=>{
+const c=el("article"),n=el("p","Network: "),p=el("p","Password: "),r=el("div","","row"),b=el("button","Copy"),w=el("a","WhatsApp"),s=el("button","QR code"),q=el("div","","qr");
+n.append(el("code",d[2]));p.append(el("code",d[3]));
+b.onclick=()=>copy(msg(d),b);w.href="https://wa.me/?text="+encodeURIComponent(msg(d));w.target="_blank";w.rel="noopener";
+s.onclick=()=>{if(q.firstChild){q.textContent="";return}if(window.QRCode)new QRCode(q,{text:`WIFI:T:WPA;S:${esc(d[2])};P:${esc(d[3])};;`,width:200,height:200})};
+r.append(b,w,s);c.append(el("h2",[d[0],d[1]].filter(Boolean).join(", ")),n,p,r,q);$("list").append(c)});
+if(!$("list").children.length)$("list").append(el("p","No connection found. Try a house number or flat."))}
+$("q").oninput=render;render();
+if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+</script></body></html>
